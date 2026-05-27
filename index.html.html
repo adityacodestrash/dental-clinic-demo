@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Vaidya Manish | Dental Clinic Hingoli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --light-blue: #f0f9ff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(14, 165, 233, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--teal));
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+        .logo-text-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        .logo-text-sub {
+            font-size: 0.75rem;
+            color: var(--teal);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--teal));
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s !important;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ccfbf1 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        .hero-badge i {
+            color: var(--teal);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+        .hero-doctor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .hero-doctor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-doctor-info h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+        .hero-doctor-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+        .btn-call {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+        .btn-call:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
+        }
+        .hero-visual {
+            position: relative;
+            animation: fadeIn 1.2s ease 0.3s both;
+        }
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .hero-image-main {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        .hero-image-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M100 20 C60 20 40 50 40 80 C40 120 70 150 100 180 C130 150 160 120 160 80 C160 50 140 20 100 20Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/><path d="M100 35 C70 35 55 60 55 85 C55 115 75 140 100 165 C125 140 145 115 145 85 C145 60 130 35 100 35Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/></svg>') center/80% no-repeat;
+        }
+        .hero-floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .hero-floating-card.card-1 {
+            top: 20px;
+            left: -30px;
+            animation-delay: 0s;
+        }
+        .hero-floating-card.card-2 {
+            bottom: 40px;
+            right: -20px;
+            animation-delay: 1.5s;
+        }
+        .floating-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        .floating-text h4 {
+            font-size: 0.9rem;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        .floating-text p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(20, 184, 166, 0.1));
+            color: var(--primary-dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image-main {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-image-main::before {
+            content: '👨‍⚕️';
+            font-size: 8rem;
+            opacity: 0.3;
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .about-stats {
+            position: absolute;
+            bottom: 30px;
+            left: -30px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            gap: 2rem;
+        }
+        .stat-item h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        .about-content > p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+        .about-features {
+            display: grid;
+            gap: 1.5rem;
+        }
+        .about-feature {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(20, 184, 166, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .about-feature-text h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+        .about-feature-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(180deg, var(--off-white) 0%, var(--light-blue) 100%);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--teal));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            transition: transform 0.4s;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Quotes Section */
+        .quotes {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+        .quotes::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(20, 184, 166, 0.1) 0%, transparent 50%);
+        }
+        .quotes .section-title {
+            color: white;
+        }
+        .quotes .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        .quote-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s;
+        }
+        .quote-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+        .quote-text {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+        .quote-divider {
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--teal));
+            margin: 1.5rem 0;
+            border-radius: 2px;
+        }
+        .quote-author {
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Highlights Section */
+        .highlights {
+            background: var(--white);
+        }
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        .highlight-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--light-blue), var(--off-white));
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+        }
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: white;
+        }
+        .highlight-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+        .highlight-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+        .highlight-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Appointment Section */
+        .appointment {
+            background: linear-gradient(135deg, var(--light-blue) 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .appointment::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .appointment-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        .appointment-info > p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+        .appointment-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .appointment-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        .appointment-feature i {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+        .appointment-feature span {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        .appointment-form-wrapper {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 1;
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-header h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .form-header p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--off-white);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 1rem;
+            animation: scaleIn 0.4s ease;
+        }
+        .success-message.show {
+            display: block;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--white);
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        .contact-info > p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(20, 184, 166, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        .contact-item-text h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+        .contact-item-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        .contact-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .contact-map {
+            background: linear-gradient(135deg, var(--light-blue), var(--off-white));
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid var(--border);
+            min-height: 400px;
+        }
+        .map-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .contact-map h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .contact-map p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .map-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand .logo-text-main {
+            color: white;
+            font-size: 1.5rem;
+        }
+        .footer-brand .logo-text-sub {
+            color: var(--teal);
+        }
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .footer-column h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+        .fab:hover {
+            transform: scale(1.1);
+        }
+        .fab-whatsapp {
+            background: #25D366;
+        }
+        .fab-call {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+        .fab-appointment {
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+        }
+        .fab-label {
+            position: absolute;
+            right: 70px;
+            background: var(--dark);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+        .fab:hover .fab-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: scaleIn 0.3s ease;
+            box-shadow: var(--shadow-xl);
+        }
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #059669, #10b981);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+        .modal h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .modal p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        .modal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Appointments List (Admin View Simulation) */
+        .appointments-list {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        .appointments-list.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        .appointments-list h4 {
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        .appointment-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .appointment-item:last-child {
+            border-bottom: none;
+        }
+        .appointment-item-info h5 {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .appointment-item-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .appointment-item-status {
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 2.8rem; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+            .quotes-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-doctor { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { order: -1; }
+            .hero-image-main { height: 350px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-stats { left: 20px; right: 20px; justify-content: center; }
+            .services-grid { grid-template-columns: 1fr; }
+            .quotes-grid { grid-template-columns: 1fr; }
+            .highlights-grid { grid-template-columns: 1fr 1fr; }
+            .appointment-container { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .fab-container { bottom: 20px; right: 20px; }
+            .fab { width: 50px; height: 50px; font-size: 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero-floating-card { display: none; }
+            .highlights-grid { grid-template-columns: 1fr; }
+            .about-stats { flex-direction: column; gap: 1rem; }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .mobile-menu.active {
+            display: flex;
+        }
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#0ea5e9"/>
+                                <stop offset="100%" style="stop-color:#14b8a6"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="45" fill="url(#logoGrad)" opacity="0.1"/>
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="url(#logoGrad)" stroke-width="3"/>
+                        <path d="M50 25 C35 25 30 40 30 50 C30 65 40 75 50 85 C60 75 70 65 70 50 C70 40 65 25 50 25Z" fill="url(#logoGrad)" opacity="0.9"/>
+                        <path d="M50 35 C42 35 38 42 38 50 C38 58 44 65 50 72 C56 65 62 58 62 50 C62 42 58 35 50 35Z" fill="white"/>
+                        <text x="50" y="54" text-anchor="middle" font-size="22" font-weight="bold" fill="url(#logoGrad)" font-family="serif">V</text>
+                    </svg>
+                </div>
+                <div>
+                    <div class="logo-text-main">Dr. Vaidya Manish</div>
+                    <div class="logo-text-sub">Dental & Surgery</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#appointment">Appointment</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#appointment" class="nav-cta"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" onclick="toggleMobileMenu()">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()">About</a>
+            <a href="#services" onclick="toggleMobileMenu()">Services</a>
+            <a href="#appointment" onclick="toggleMobileMenu()">Appointment</a>
+            <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+            <a href="tel:+919876543210" style="background: linear-gradient(135deg, var(--primary), var(--teal)); color: white; padding: 12px 24px; border-radius: 50px; text-align: center; margin-top: 10px;">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    Trusted Dental Care in Hingoli
+                </div>
+                <h1>Healthy Smiles Begin Here</h1>
+                <p class="hero-subtitle">Experience world-class dental care with personalized treatment plans tailored just for you and your family.</p>
+                <div class="hero-doctor">
+                    <div class="hero-doctor-avatar">VM</div>
+                    <div class="hero-doctor-info">
+                        <h3>Dr. Vaidya Manish</h3>
+                        <p>BDS, MDS (Dental Surgeon) • 10+ Years Experience</p>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#appointment" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </a>
+                    <a href="tel:+919876543210" class="btn btn-call">
+                        <i class="fas fa-phone-alt"></i> Call Now
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <div class="hero-image-main"></div>
+                    <div class="hero-floating-card card-1">
+                        <div class="floating-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h4>Expert Care</h4>
+                            <p>10+ Years Experience</p>
+                        </div>
+                    </div>
+                    <div class="hero-floating-card card-2">
+                        <div class="floating-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="floating-text">
+                            <h4>5000+ Patients</h4>
+                            <p>Trusted by Families</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <div class="about-image-main"></div>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>10+</h3>
+                            <p>Years Exp.</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5000+</h3>
+                            <p>Happy Patients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Sterilized</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content animate-on-scroll">
+                    <span class="section-label">About Doctor</span>
+                    <h2>Your Trusted Dentist in Hingoli</h2>
+                    <p>Dr. Vaidya Manish is a dedicated dental surgeon committed to providing exceptional oral healthcare to the community of Hingoli and surrounding areas. With a patient-first approach, every treatment is personalized to ensure comfort and the best outcomes.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="about-feature-text">
+                                <h4>Patient-Focused Care</h4>
+                                <p>Every patient receives individualized attention and treatment plans designed for their unique dental needs.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="fas fa-hand-holding-medical"></i>
+                            </div>
+                            <div class="about-feature-text">
+                                <h4>Personalized Treatment</h4>
+                                <p>Advanced diagnostic tools combined with gentle techniques for pain-free dental experiences.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="about-feature-text">
+                                <h4>Trusted Clinic in Hingoli</h4>
+                                <p>Recognized as one of the most reliable dental practices in Maharashtra with modern facilities.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Our Services</span>
+                <h2 class="section-title">Comprehensive Dental Care</h2>
+                <p class="section-subtitle">From routine checkups to advanced surgical procedures, we offer complete dental solutions under one roof.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>Dental Checkups</h3>
+                    <p>Regular comprehensive oral examinations with digital X-rays to detect issues early and maintain optimal dental health.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <h3>Teeth Cleaning</h3>
+                    <p>Professional scaling and polishing to remove plaque, tartar, and stains for a brighter, healthier smile.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>Root Canal</h3>
+                    <p>Painless root canal treatment using advanced endodontic techniques to save infected teeth with precision care.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-teeth-open"></i>
+                    </div>
+                    <h3>Tooth Extraction</h3>
+                    <p>Safe and gentle extraction procedures with minimal discomfort and faster healing using modern surgical methods.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-fill-drip"></i>
+                    </div>
+                    <h3>Dental Fillings</h3>
+                    <p>Tooth-colored composite fillings that blend naturally with your teeth while restoring strength and function.</p>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-smile-beam"></i>
+                    </div>
+                    <h3>Smile Care Consultation</h3>
+                    <p>Expert cosmetic consultation for smile makeovers, teeth whitening, and alignment solutions tailored to your goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Section -->
+    <section class="quotes" id="quotes">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">Words of Care</span>
+                <h2 class="section-title">Inspiring Dental Health</h2>
+                <p class="section-subtitle">We believe in the power of a healthy smile to transform lives and boost confidence.</p>
+            </div>
+            <div class="quotes-grid">
+                <div class="quote-card animate-on-scroll">
+                    <div class="quote-icon">"</div>
+                    <p class="quote-text">A confident smile starts with healthy care.</p>
+                    <div class="quote-divider"></div>
+                    <span class="quote-author">— Dr. Vaidya Manish</span>
+                </div>
+                <div class="quote-card animate-on-scroll">
+                    <div class="quote-icon">"</div>
+                    <p class="quote-text">Your smile deserves expert attention and gentle treatment.</p>
+                    <div class="quote-divider"></div>
+                    <span class="quote-author">— Dental Care Philosophy</span>
+                </div>
+                <div class="quote-card animate-on-scroll">
+                    <div class="quote-icon">"</div>
+                    <p class="quote-text">Healthy teeth, brighter confidence.</p>
+                    <div class="quote-divider"></div>
+                    <span class="quote-author">— Our Mission</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights" id="highlights">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Why Choose Us</span>
+                <h2 class="section-title">The Vaidya Dental Difference</h2>
+                <p class="section-subtitle">Experience dental care that prioritizes your comfort, safety, and satisfaction above all.</p>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3>Safe & Hygienic</h3>
+                    <p>100% sterilized instruments and strict infection control protocols for your safety.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Modern Consultation</h3>
+                    <p>State-of-the-art diagnostic equipment and digital imaging for accurate treatment.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Friendly Environment</h3>
+                    <p>Warm, welcoming staff and a calming clinic atmosphere to ease dental anxiety.</p>
+                </div>
+                <div class="highlight-card animate-on-scroll">
+                    <div class="highlight-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Convenient Location</h3>
+                    <p>Easy to find in Siddharth Nagar, Hingoli — near the Telephone Office landmark.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="section-container">
+            <div class="appointment-container">
+                <div class="appointment-info animate-on-scroll">
+                    <span class="section-label">Book Appointment</span>
+                    <h2>Schedule Your Visit Today</h2>
+                    <p>Booking an appointment is quick and easy. Fill out the form and our team will confirm your visit shortly.</p>
+                    <div class="appointment-features">
+                        <div class="appointment-feature">
+                            <i class="fas fa-clock"></i>
+                            <span>Same-day appointments available</span>
+                        </div>
+                        <div class="appointment-feature">
+                            <i class="fas fa-bell"></i>
+                            <span>Instant SMS confirmation</span>
+                        </div>
+                        <div class="appointment-feature">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Flexible scheduling options</span>
+                        </div>
+                        <div class="appointment-feature">
+                            <i class="fas fa-headset"></i>
+                            <span>24/7 phone support for emergencies</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <a href="https://wa.me/919876543210?text=Hi%20Dr.%20Vaidya%20Manish,%20I%20would%20like%20to%20book%20an%20appointment." class="btn btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                        </a>
+                    </div>
+                    <!-- Admin Toggle (Hidden feature to view stored appointments) -->
+                    <div style="margin-top: 1rem;">
+                        <button onclick="toggleAppointmentsList()" style="background: none; border: none; color: var(--text-light); font-size: 0.8rem; cursor: pointer; text-decoration: underline;">
+                            View Booked Appointments (Admin)
+                        </button>
+                    </div>
+                    <div class="appointments-list" id="appointmentsList">
+                        <h4><i class="fas fa-list"></i> Recent Appointments</h4>
+                        <div id="appointmentsContainer">
+                            <p style="color: var(--text-light); text-align: center; padding: 1rem;">No appointments booked yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="appointment-form-wrapper animate-on-scroll">
+                    <div class="form-header">
+                        <h3>Book Your Appointment</h3>
+                        <p>Fill in your details and preferred date</p>
+                    </div>
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> Appointment booked successfully! We will contact you shortly.
+                    </div>
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" pattern="[0-9+\s-]{10,}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Preferred Date *</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Preferred Time</label>
+                                <select id="time" name="time">
+                                    <option value="">Select Time</option>
+                                    <option value="09:00 AM">09:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Required</label>
+                            <select id="service" name="service">
+                                <option value="">Select Service</option>
+                                <option value="Dental Checkup">Dental Checkup</option>
+                                <option value="Teeth Cleaning">Teeth Cleaning</option>
+                                <option value="Root Canal">Root Canal</option>
+                                <option value="Tooth Extraction">Tooth Extraction</option>
+                                <option value="Dental Fillings">Dental Fillings</option>
+                                <option value="Smile Consultation">Smile Consultation</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message (Optional)</label>
+                            <textarea id="message" name="message" placeholder="Describe your dental concern..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Book Appointment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">Visit Our Clinic</h2>
+                <p class="section-subtitle">We are conveniently located in the heart of Hingoli. Reach out today!</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info animate-on-scroll">
+                    <h2>Contact Information</h2>
+                    <p>Have questions or need directions? We are here to help. Reach us via phone, WhatsApp, or visit us directly.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Clinic Address</h4>
+                                <p>Siddharth Nagar, Hingoli, Maharashtra<br>Near Telephone Office</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Phone Number</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>WhatsApp</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Working Hours</h4>
+                                <p>Mon - Sat: 9:00 AM - 6:00 PM<br>Sunday: Emergency Only</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+919876543210" class="btn btn-call">
+                            <i class="fas fa-phone-alt"></i> Call Now
+                        </a>
+                        <a href="https://wa.me/919876543210?text=Hi%20Dr.%20Vaidya%20Manish,%20I%20have%20a%20dental%20query." class="btn btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-map animate-on-scroll">
+                    <div class="map-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Find Us on Map</h3>
+                    <p>Siddharth Nagar, Near Telephone Office<br>Hingoli, Maharashtra 431513</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Siddharth+Nagar+Hingoli+Maharashtra" class="map-btn" target="_blank">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px;">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#0ea5e9"/>
+                                        <stop offset="100%" style="stop-color:#14b8a6"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="50" cy="50" r="45" fill="url(#footerLogoGrad)" opacity="0.1"/>
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="url(#footerLogoGrad)" stroke-width="3"/>
+                                <path d="M50 25 C35 25 30 40 30 50 C30 65 40 75 50 85 C60 75 70 65 70 50 C70 40 65 25 50 25Z" fill="url(#footerLogoGrad)" opacity="0.9"/>
+                                <path d="M50 35 C42 35 38 42 38 50 C38 58 44 65 50 72 C56 65 62 58 62 50 C62 42 58 35 50 35Z" fill="white"/>
+                                <text x="50" y="54" text-anchor="middle" font-size="22" font-weight="bold" fill="url(#footerLogoGrad)" font-family="serif">V</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="logo-text-main">Dr. Vaidya Manish</div>
+                            <div class="logo-text-sub">Dental & Surgery</div>
+                        </div>
+                    </div>
+                    <p>Providing exceptional dental care to the Hingoli community with modern technology, compassionate service, and a commitment to your healthy smile.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Doctor</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#appointment">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Dental Checkups</a></li>
+                        <li><a href="#services">Root Canal</a></li>
+                        <li><a href="#services">Teeth Cleaning</a></li>
+                        <li><a href="#services">Smile Care</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                        <li><a href="https://wa.me/919876543210">WhatsApp Chat</a></li>
+                        <li><a href="#contact">Siddharth Nagar, Hingoli</a></li>
+                        <li><a href="#contact">Near Telephone Office</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p> 2026 Dr. Vaidya Manish Dental Clinic. All rights reserved. | Designed with care for Hingoli.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <a href="https://wa.me/919876543210?text=Hi%20Dr.%20Vaidya%20Manish,%20I%20need%20dental%20assistance." class="fab fab-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="fab-label">Chat on WhatsApp</span>
+        </a>
+        <a href="tel:+919876543210" class="fab fab-call">
+            <i class="fas fa-phone-alt"></i>
+            <span class="fab-label">Call Now</span>
+        </a>
+        <a href="#appointment" class="fab fab-appointment">
+            <i class="fas fa-calendar-check"></i>
+            <span class="fab-label">Book Appointment</span>
+        </a>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Appointment Confirmed!</h3>
+            <p>Thank you for booking with Dr. Vaidya Manish. We have received your appointment request and will contact you shortly to confirm your visit.</p>
+            <button class="modal-btn" onclick="closeModal()">
+                <i class="fas fa-thumbs-up"></i> Got it!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active Navigation Link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Appointment Form Handling
+        const appointmentForm = document.getElementById('appointmentForm');
+        const successMessage = document.getElementById('successMessage');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Initialize appointments storage
+        let appointments = JSON.parse(localStorage.getItem('dentalAppointments') || '[]');
+
+        appointmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                id: Date.now(),
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value,
+                submittedAt: new Date().toLocaleString()
+            };
+
+            // Store in localStorage (simulating backend)
+            appointments.push(formData);
+            localStorage.setItem('dentalAppointments', JSON.stringify(appointments));
+
+            // Show success message
+            successMessage.classList.add('show');
+
+            // Show modal
+            setTimeout(() => {
+                modalOverlay.classList.add('active');
+            }, 500);
+
+            // Reset form
+            appointmentForm.reset();
+
+            // Update appointments list if visible
+            if (document.getElementById('appointmentsList').classList.contains('show')) {
+                renderAppointments();
+            }
+
+            // Hide success message after delay
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Appointments List Toggle
+        function toggleAppointmentsList() {
+            const list = document.getElementById('appointmentsList');
+            list.classList.toggle('show');
+            if (list.classList.contains('show')) {
+                renderAppointments();
+            }
+        }
+
+        function renderAppointments() {
+            const container = document.getElementById('appointmentsContainer');
+            const stored = JSON.parse(localStorage.getItem('dentalAppointments') || '[]');
+
+            if (stored.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 1rem;">No appointments booked yet.</p>';
+                return;
+            }
+
+            container.innerHTML = stored.slice(-5).reverse().map(app => `
+                <div class="appointment-item">
+                    <div class="appointment-item-info">
+                        <h5>${app.fullName}</h5>
+                        <p>${app.service || 'General'} • ${app.date} ${app.time || ''} • ${app.phone}</p>
+                    </div>
+                    <span class="appointment-item-status">Booked</span>
+                </div>
+            `).join('');
+        }
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add subtle parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
